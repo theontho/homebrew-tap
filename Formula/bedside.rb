@@ -1,7 +1,6 @@
 class Bedside < Formula
   desc "System monitor with history: a daemon, time-series store, TUI and fleet view"
   homepage "https://theontho.github.io/bedside/"
-  version "0.2.0"
   license "MIT"
 
   on_macos do
