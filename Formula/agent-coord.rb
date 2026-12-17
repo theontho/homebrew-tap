@@ -28,24 +28,53 @@ class AgentCoord < Formula
     cd "tools/agent-coord" do
       system "go", "build", *std_go_args(ldflags:)
     end
+    if OS.linux?
+      (lib/"systemd/user").install "tools/agent-coord/agents.slice",
+                                   "tools/agent-coord/leases.slice"
+    end
   end
 
   service do
     run [opt_bin/"agent-coord", "serve"]
     keep_alive true
-    process_type :interactive
+    # Match skill-dump's unit name so `journalctl --user -u agent-coord` works.
+    # Leave the macOS label as Homebrew's default: skill-dump owns
+    # com.theontho.agent-coord, and reusing it would overwrite that plist.
+    name linux: "agent-coord"
     if OS.mac?
+      process_type :interactive
       log_path "#{Dir.home}/Library/Logs/agent-coord.log"
       error_log_path "#{Dir.home}/Library/Logs/agent-coord.log"
     end
+    restart_delay 2 if OS.linux?
   end
 
   def caveats
-    <<~EOS
-      This installs the agent-coord command. Start the per-user service with:
-        brew services start agent-coord
-      Skip that if skill-dump already runs the agent-coord service.
-    EOS
+    if OS.linux?
+      <<~EOS
+        This installs the agent-coord command and the agents.slice and
+        leases.slice units. The RAM ceilings are in those files. Link them
+        once, unless skill-dump already installed them:
+
+          systemctl --user link #{opt_lib}/systemd/user/agents.slice
+          systemctl --user link #{opt_lib}/systemd/user/leases.slice
+          systemctl --user daemon-reload
+
+        An already-running slice keeps its current limits until the user
+        manager restarts. Start the per-user service with:
+          brew services start agent-coord
+        Logs: journalctl --user -u agent-coord
+
+        Skip the service if skill-dump already runs agent-coord.service.
+        Both would listen on the same socket.
+      EOS
+    else
+      <<~EOS
+        This installs the agent-coord command. Start the per-user service with:
+          brew services start agent-coord
+        Skip that if skill-dump already runs the agent-coord service.
+      EOS
+    end
   end
   test do
     assert_match "agent-coord v#{version}", shell_output("#{bin}/agent-coord version") unless build.head?
