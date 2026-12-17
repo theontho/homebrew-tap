@@ -2,6 +2,7 @@
 
 ```sh
 brew install theontho/tap/bedside
+brew install theontho/tap/agent-coord
 brew services start bedside   # optional: run the daemon
 ```
 
@@ -12,3 +13,5 @@ brew install theontho/tap/apple-feedback-cli
 ```
 
 [apple-feedback-cli](https://github.com/theontho/apple-feedback-cli) is a native macOS CLI & Python module for filing Apple Feedback Assistant drafts with privatized `sysdiagnose` and System Information reports.
+
+[agent-coord](https://github.com/theontho/agent-coord) shares CPU, RAM, disk and locks between AI coding agents.
