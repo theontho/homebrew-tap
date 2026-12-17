@@ -1,8 +1,8 @@
 class AgentCoord < Formula
   desc "Share CPU, RAM, disk and locks between AI coding agents"
   homepage "https://github.com/theontho/agent-coord"
-  url "https://github.com/theontho/agent-coord/archive/refs/tags/tools/agent-coord/v0.1.0.tar.gz"
-  sha256 "bf52823a6970d12eb2e2191341c807a89110f0d7e34625cc094d8539683b994e"
+  url "https://github.com/theontho/agent-coord/archive/refs/tags/tools/agent-coord/v0.1.1.tar.gz"
+  sha256 "cd7301f8424c999cf0e03e3d4fa54b8b34c023b9d3ab567fbf3cb917ef1002fb"
   license "MIT"
   head "https://github.com/theontho/agent-coord.git", branch: "main"
 
