@@ -1,8 +1,8 @@
 class AgentCoord < Formula
   desc "Share CPU, RAM, disk and locks between AI coding agents"
   homepage "https://github.com/theontho/agent-coord"
-  url "https://github.com/theontho/agent-coord/archive/refs/tags/tools/agent-coord/v0.1.1.tar.gz"
-  sha256 "cd7301f8424c999cf0e03e3d4fa54b8b34c023b9d3ab567fbf3cb917ef1002fb"
+  url "https://github.com/theontho/agent-coord/archive/refs/tags/tools/agent-coord/v0.2.0.tar.gz"
+  sha256 "3aca4adebedcb2a08969c8351bdf02e1c0068f71b04b71812873894746660c0d"
   license "MIT"
   head "https://github.com/theontho/agent-coord.git", branch: "main"
 
@@ -21,7 +21,15 @@ class AgentCoord < Formula
 
   def install
     ldflags = if build.head?
-      "-X main.buildDev=true"
+      flags = [
+        "-X main.buildDev=true",
+        "-X main.buildTime=#{Time.now.utc.strftime("%Y-%m-%dT%H:%M:%SZ")}",
+      ]
+      commit = %x(git rev-parse --short=12 HEAD 2>/dev/null).strip
+      flags << "-X main.buildCommit=#{commit}" if $?.success? && !commit.empty?
+      branch = %x(git rev-parse --abbrev-ref HEAD 2>/dev/null).strip
+      flags << "-X main.buildBranch=#{branch}" if $?.success? && !branch.empty? && branch != "HEAD"
+      flags.join(" ")
     else
       "-X main.buildTag=v#{version}"
     end
