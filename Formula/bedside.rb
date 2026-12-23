@@ -5,30 +5,32 @@ class Bedside < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/theontho/bedside/releases/download/v0.4.3/bedside-0.4.3-aarch64-apple-darwin.tar.gz"
-      sha256 "6209521f2671984e72f92c1bee17b084cc8b0683c4f5e4b40f086a680ccf75bd"
+      url "https://github.com/theontho/bedside/releases/download/v0.5.0/bedside-0.5.0-aarch64-apple-darwin.tar.gz"
+      sha256 "a662b21383777be4f96da7300ef3583544b23956aed0efed90ad431292d726a2"
     end
     on_intel do
-      url "https://github.com/theontho/bedside/releases/download/v0.4.3/bedside-0.4.3-x86_64-apple-darwin.tar.gz"
-      sha256 "9d893072521b270c3d5e3c2fa238808c08e953a93947cc932b865babd1241220"
+      url "https://github.com/theontho/bedside/releases/download/v0.5.0/bedside-0.5.0-x86_64-apple-darwin.tar.gz"
+      sha256 "cd4b527e283ba2e1c62d3453bd032b1aaefd627b4409879e355a82309c0c5d6b"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/theontho/bedside/releases/download/v0.4.3/bedside-0.4.3-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "fcad4d23c52fbcb5ac5cd03b96c7048b422520a7bcc4bf78139fd474cf76d022"
+      url "https://github.com/theontho/bedside/releases/download/v0.5.0/bedside-0.5.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "3f92973a66877a8518c016ff63be9111e8271a69989fafafd0c55c065ae40e01"
     end
     on_intel do
-      url "https://github.com/theontho/bedside/releases/download/v0.4.3/bedside-0.4.3-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "a01dfbb5986f25a6c44e3c0a3b67c1ad1ef79e19d52018813adff7cdafda118e"
+      url "https://github.com/theontho/bedside/releases/download/v0.5.0/bedside-0.5.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "c808443c86008e66306b4737cd18bebd00e1d70574f949e03b258d4c46f62254"
     end
   end
 
   def install
     bin.install "bedside"
-    # releases made before the helper existed ship none
-    bin.install "bedside-rapl" if OS.linux? && File.exist?("bedside-rapl")
+    # releases made before the helpers existed ship none
+    bin.install "bedside-read" if OS.linux? && File.exist?("bedside-read")
+    bin.install "bedside-smart" if OS.linux? && File.exist?("bedside-smart")
+    bin.install "bedside-vcio" if OS.linux? && File.exist?("bedside-vcio")
     doc.install "README.md", "INSTALL.md"
   end
 
